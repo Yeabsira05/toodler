@@ -1,5 +1,6 @@
 import { Board } from '@/types/board';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
+import styles from './styles';
 
 interface BoardListItemProps {
   board: Board;
@@ -13,9 +14,3 @@ export function BoardListItem({ board }: BoardListItemProps) {
     </View>
   );
 }
-const styles = StyleSheet.create({
-  image: {
-    width: 100,
-    height: 100,
-  },
-});
