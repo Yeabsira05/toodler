@@ -1,8 +1,8 @@
 import { create } from 'zustand';
-import initialData from '../data/data.json';
-import type { Board } from '../types/board';
-import type { List } from '../types/list';
-import type { Task } from '../types/task';
+import initialData from '@/data/data.json';
+import type { Board } from '@/types/board';
+import type { List } from '@/types/list';
+import type { Task } from '@/types/task';
 
 // Define the shape of the store's data
 type ToodlerState = {
@@ -11,7 +11,7 @@ type ToodlerState = {
   tasks: Task[];
 
   // Accepts a Board object and returns nothing.
-  addBoard: (board: Board) => void;
+  addBoard: (board: Omit<Board, 'id'>) => void;
   updateBoard: (updatedBoard: Board) => void;
   deleteBoard: (id: number) => void;
 
@@ -31,9 +31,13 @@ export const useToodlerStore = create<ToodlerState>()((set) => ({
   tasks: initialData.tasks,
 
   addBoard: (board) =>
-    set((state) => ({
-      boards: [...state.boards, board],
-    })),
+    set((state) => {
+      // Choose one more than the current Highest Id
+      const nextId = Math.max(0, ...state.boards.map((board) => board.id)) + 1;
+      return {
+        boards: [...state.boards, { ...board, id: nextId }],
+      };
+    }),
 
   updateBoard: (updatedBoard) =>
     set((state) => ({
