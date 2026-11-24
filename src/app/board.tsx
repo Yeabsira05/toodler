@@ -1,13 +1,3 @@
-import { Text, View } from 'react-native';
+import { Board } from '@/views/board/board';
 
-export function Board() {
-  return (
-    <View
-      style={{
-        flex: 1,
-      }}
-    >
-      <Text>Welcome to a single board!</Text>
-    </View>
-  );
-}
+export default Board;
