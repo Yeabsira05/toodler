@@ -1,4 +1,4 @@
-export type TaskList = {
+export type List = {
   id: number;
   name: string;
   color: string;
