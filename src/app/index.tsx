@@ -1,3 +1,3 @@
-import {Boards} from "@/views/boards/boards"
+import { Boards } from '@/views/boards/boards';
 
-export default Boards
+export default Boards;
