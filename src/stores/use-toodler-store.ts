@@ -15,11 +15,11 @@ type ToodlerState = {
   updateBoard: (updatedBoard: Board) => void;
   deleteBoard: (id: number) => void;
 
-  addList: (list: List) => void;
+  addList: (list: Omit<List, 'id'>) => void;
   updateList: (updatedList: List) => void;
   deleteList: (id: number) => void;
 
-  addTask: (task: Task) => void;
+  addTask: (task: Omit<Task, 'id'>) => void;
   updateTask: (updatedTask: Task) => void;
   deleteTask: (id: number) => void;
 };
@@ -75,8 +75,10 @@ export const useToodlerStore = create<ToodlerState>()((set) => ({
         return state;
       }
 
+      const nextId = Math.max(0, ...state.lists.map((list) => list.id)) + 1;
+
       return {
-        lists: [...state.lists, list],
+        lists: [...state.lists, { ...list, id: nextId }],
       };
     }),
 
@@ -114,8 +116,10 @@ export const useToodlerStore = create<ToodlerState>()((set) => ({
         return state;
       }
 
+      const nextId = Math.max(0, ...state.tasks.map((task) => task.id)) + 1;
+
       return {
-        tasks: [...state.tasks, task],
+        tasks: [...state.tasks, { ...task, id: nextId }],
       };
     }),
 
