@@ -6,3 +6,10 @@ export const styles = StyleSheet.create({
     marginTop: 16,
   },
 });
+export const white = '#ffffff';
+export const green = '#00ff00';
+export const blue = '#0000ff';
+export const yellow = '#fff59d';
+export const pink = '#f8bbd0';
+export const purple = '#d1c4e9';
+export const orange = '#ffcc80';
