@@ -15,7 +15,6 @@ export function BoardListItem({ board, onPress, onEdit }: BoardListItemProps) {
       <Image source={{ uri: board.thumbnailPhoto }} style={styles.image} />
       {/* TODO setup nice styling, wrap text for long names etc for boardname*/}
       <Text>{board.name}</Text>
-      {/* TODO use the common component*/}
       <EditButton onPress={() => onEdit(board.id)} />
     </Pressable>
   );
