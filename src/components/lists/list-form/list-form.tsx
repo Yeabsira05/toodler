@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Button, Text, TextInput, View } from 'react-native';
 import { styles } from './styles';
 import { Picker } from '@react-native-picker/picker';
-import { white, blue, green, yellow, pink, purple } from './styles';
 
 type ListFormValues = {
   name: string;
@@ -43,21 +42,22 @@ export function ListForm({
       <Text>List name</Text>
       <TextInput
         value={name}
-        onChangeText={setName}
+        onChangeText={(text) => {
+          setName(text);
+
+          if (text.trim() !== '') {
+            setNameError('');
+          }
+        }}
         placeholder="Enter a list name"
         accessibilityLabel="List name"
-        style={
-          nameError
-            ? {
-                borderWidth: 2,
-                borderColor: 'red',
-                borderRadius: 6,
-                padding: 10,
-              }
-            : undefined
-        }
+        style={[styles.input, nameError !== '' && styles.inputError]}
       />
-      <Text>{nameError}</Text>
+      {nameError !== '' && (
+        <Text accessibilityRole="alert" style={styles.error}>
+          {nameError}
+        </Text>
+      )}
       <Text>List Color</Text>
       <Picker selectedValue={color} onValueChange={setColor}>
         <Picker.Item label="White" value="white" />
