@@ -7,15 +7,16 @@ import styles from './styles';
 interface BoardListProps {
   boards: Board[];
   onPressItem: (id: number) => void;
+  onEditItem: () => void;
 }
 
-export function BoardList({ boards, onPressItem }: BoardListProps) {
+export function BoardList({ boards, onPressItem, onEditItem }: BoardListProps) {
   return (
     <FlatList
       data={boards}
       keyExtractor={(item) => String(item.id)}
       renderItem={({ item }) => (
-        <BoardListItem board={item} onPress={onPressItem} />
+        <BoardListItem board={item} onPress={onPressItem} onEdit={onEditItem} />
       )}
       ListEmptyComponent={
         <EmptyMessage message="Whoops, looks like there are no boards!" />

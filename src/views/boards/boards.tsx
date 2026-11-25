@@ -16,10 +16,25 @@ export function Boards() {
 
   const boards: Board[] = useToodlerStore((state) => state.boards);
   const addBoard = useToodlerStore((state) => state.addBoard);
+  const updateBoard = useToodlerStore((state) => state.updateBoard);
+
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingBoard, setEditingBoard] = useState<Board | null>(null);
+
+  const closeForm = () => {
+    setIsFormOpen(false);
+    setEditingBoard(null);
+  };
 
   const handlePress = (id: number) => {
     router.push(`/boards/${id}`);
+  };
+
+  const handleEdit = (id: number) => {
+    const boardToEdit = boards.find((board) => board.id === id);
+    if (boardToEdit === undefined) return;
+    setEditingBoard(boardToEdit);
+    setIsFormOpen(true);
   };
 
   return (
@@ -30,25 +45,34 @@ export function Boards() {
             <HeaderButton
               label="Create"
               variant="create"
-              onPress={() => setIsFormOpen(true)}
+              onPress={() => {
+                setIsFormOpen(true);
+                setEditingBoard(null);
+              }}
             />
           ),
         }}
       />
-      <FormModal visible={isFormOpen} onClose={() => setIsFormOpen(false)}>
+      <FormModal visible={isFormOpen} onClose={() => closeForm()}>
         {isFormOpen && (
           <BoardForm
-            submitLabel="Create"
+            initialValues={editingBoard ?? undefined}
+            submitLabel={editingBoard === null ? 'Create' : 'Save'}
             onSave={(values) => {
-              addBoard(values);
-              setIsFormOpen(false);
+              if (editingBoard === null) addBoard(values);
+              else updateBoard({ ...values, id: editingBoard.id });
+              closeForm();
             }}
-            onCancel={() => setIsFormOpen(false)}
+            onCancel={closeForm}
           />
         )}
       </FormModal>
 
-      <BoardList boards={boards} onPressItem={handlePress} />
+      <BoardList
+        boards={boards}
+        onPressItem={handlePress}
+        onEditItem={handleEdit}
+      />
     </View>
   );
 }
