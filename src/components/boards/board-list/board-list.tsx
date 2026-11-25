@@ -7,7 +7,7 @@ import styles from './styles';
 interface BoardListProps {
   boards: Board[];
   onPressItem: (id: number) => void;
-  onEditItem: () => void;
+  onEditItem: (id: number) => void;
 }
 
 export function BoardList({ boards, onPressItem, onEditItem }: BoardListProps) {
