@@ -1,13 +1,15 @@
-import { useToodlerStore } from '@/stores/use-toodler-store';
-import { Stack, useLocalSearchParams } from 'expo-router';
-import { Button, Modal, ScrollView, Text, View } from 'react-native';
-import styles from './style';
-import { useState } from 'react';
-import { ListForm } from '@/components/lists/list-form';
-import type { List } from '@/types/list';
-import { EditButton } from '@/components/common/edit-button/edit-button';
 import { DeleteButton } from '@/components/common/delete-button/delete-button';
 import { EmptyMessage } from '@/components/common/empty-message/empty-message';
+import { FormModal } from '@/components/common/form-modal/form-modal';
+import { HeaderButton } from '@/components/common/header-button/header-button';
+import { ListForm } from '@/components/lists/list-form/list-form';
+import { ListItem } from '@/components/lists/list-item/list-item';
+import { useToodlerStore } from '@/stores/use-toodler-store';
+import type { List } from '@/types/list';
+import { Stack, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { Button, ScrollView, Text } from 'react-native';
+import styles from './style';
 
 export function Board() {
   const { id } = useLocalSearchParams<{ id: string }>(); // gets id from URL
@@ -15,7 +17,6 @@ export function Board() {
 
   const boards = useToodlerStore((state) => state.boards);
   const allLists = useToodlerStore((state) => state.lists);
-  const allTasks = useToodlerStore((state) => state.tasks);
 
   // finds board and lists that match given id, find = first, filter = every
   const board = boards.find((b) => b.id === boardId);
@@ -42,9 +43,9 @@ export function Board() {
         options={{
           title: board.name,
           headerRight: () => (
-            <Button
-              title="Create list"
-              color="green"
+            <HeaderButton
+              label="Create list"
+              variant="create"
               onPress={() => {
                 setEditingList(null);
                 setIsFormOpen(true);
@@ -57,71 +58,51 @@ export function Board() {
         <EmptyMessage message="No lists yet. Create your first list!" />
       )}
       {lists.map((list) => (
-        <View
+        <ListItem
           key={list.id}
-          style={[styles.list, { backgroundColor: list.color }]}
-        >
-          <Text style={styles.listName}>{list.name}</Text>
-          <EditButton
-            onPress={() => {
-              setEditingList(list);
-              setIsFormOpen(true);
-            }}
-          />
-          <DeleteButton onPress={() => setListToDelete(list)} />
-        </View>
+          list={list}
+          onEdit={() => {
+            setEditingList(list);
+            setIsFormOpen(true);
+          }}
+          onDelete={() => setListToDelete(list)}
+        />
       ))}
-      <Modal
-        visible={isFormOpen}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setIsFormOpen(false)}
-      >
-        <View style={styles.modalBackdrop}>
-          <View style={styles.modalContent}>
-            {isFormOpen && (
-              <ListForm
-                initialValues={editingList ?? undefined}
-                onSave={(values) => {
-                  if (editingList) {
-                    updateList({ ...editingList, ...values });
-                  } else {
-                    addList({ ...values, boardId });
-                  }
-                  setIsFormOpen(false);
-                }}
-                onCancel={() => setIsFormOpen(false)}
-              />
-            )}
-          </View>
-        </View>
-      </Modal>
-      <Modal
+      <FormModal visible={isFormOpen} onClose={() => setIsFormOpen(false)}>
+        {isFormOpen && (
+          <ListForm
+            initialValues={editingList ?? undefined}
+            onSave={(values) => {
+              if (editingList) {
+                updateList({ ...editingList, ...values });
+              } else {
+                addList({ ...values, boardId });
+              }
+              setIsFormOpen(false);
+            }}
+            onCancel={() => setIsFormOpen(false)}
+          />
+        )}
+      </FormModal>
+      <FormModal
         visible={listToDelete !== null}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setListToDelete(null)}
+        onClose={() => setListToDelete(null)}
       >
-        <View style={styles.modalBackdrop}>
-          <View style={styles.modalContent}>
-            <Text>Delete list?</Text>
+        <Text>Delete list?</Text>
 
-            <Text>
-              Are you sure you want to delete "{listToDelete?.name}" and all its
-              tasks?
-            </Text>
-            <DeleteButton
-              onPress={() => {
-                if (listToDelete) {
-                  deleteList(listToDelete.id);
-                  setListToDelete(null);
-                }
-              }}
-            />
-            <Button title="Cancel" onPress={() => setListToDelete(null)} />
-          </View>
-        </View>
-      </Modal>
+        <Text>
+          {`Are you sure you want to delete "${listToDelete?.name}" and all its tasks?`}
+        </Text>
+        <DeleteButton
+          onPress={() => {
+            if (listToDelete) {
+              deleteList(listToDelete.id);
+              setListToDelete(null);
+            }
+          }}
+        />
+        <Button title="Cancel" onPress={() => setListToDelete(null)} />
+      </FormModal>
     </ScrollView>
   );
 }

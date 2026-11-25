@@ -1,3 +1,4 @@
+import { editBlue } from '@/styles/colors';
 import { Button } from 'react-native';
 
 // Describing what our comoponent expects
@@ -6,5 +7,5 @@ type EditButtonProps = {
 };
 
 export function EditButton({ onPress }: EditButtonProps) {
-  return <Button title="Edit" color="blue" onPress={onPress} />;
+  return <Button title="Edit" color={editBlue} onPress={onPress} />;
 }

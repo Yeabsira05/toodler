@@ -1,3 +1,4 @@
+import { deleteRed } from '@/styles/colors';
 import { Button } from 'react-native';
 
 type DeleteButtonProps = {
@@ -5,5 +6,5 @@ type DeleteButtonProps = {
 };
 
 export function DeleteButton({ onPress }: DeleteButtonProps) {
-  return <Button title="Delete" color="red" onPress={onPress} />;
+  return <Button title="Delete" color={deleteRed} onPress={onPress} />;
 }
