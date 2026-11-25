@@ -14,8 +14,14 @@ export function ListItem({ list, onEdit, onDelete }: ListItemProps) {
   return (
     <View style={[styles.container, { backgroundColor: list.color }]}>
       <Text style={styles.name}>{list.name}</Text>
-      <EditButton onPress={onEdit} />
-      <DeleteButton onPress={onDelete} />
+      <View style={styles.actions}>
+        <View style={styles.action}>
+          <EditButton onPress={onEdit} />
+        </View>
+        <View style={styles.action}>
+          <DeleteButton onPress={onDelete} />
+        </View>
+      </View>
     </View>
   );
 }
