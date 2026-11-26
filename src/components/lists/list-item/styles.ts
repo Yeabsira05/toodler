@@ -13,4 +13,14 @@ export default StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 8,
   },
+  actions: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    flexWrap: 'wrap',
+    gap: 10,
+    marginTop: 8,
+  },
+  action: {
+    minWidth: 88,
+  },
 });

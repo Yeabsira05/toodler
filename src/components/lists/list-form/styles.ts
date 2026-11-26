@@ -1,15 +1,19 @@
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-  preview: {
-    padding: 16,
-    marginTop: 16,
+  container: {
+    gap: 4,
+  },
+  label: {
+    fontWeight: 'bold',
+    color: '#111',
+    marginTop: 12,
   },
   input: {
     backgroundColor: 'white',
     color: '#111',
     borderWidth: 1,
-    borderColor: '#777',
+    borderColor: '#ccc',
     borderRadius: 6,
     padding: 10,
   },
@@ -25,11 +29,45 @@ export const styles = StyleSheet.create({
     marginTop: 6,
     borderRadius: 6,
   },
+  pickerContainer: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 6,
+    overflow: 'hidden',
+    backgroundColor: 'white',
+  },
+  picker: {
+    color: '#111',
+  },
+  colorPreview: {
+    height: 12,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 6,
+    marginTop: 8,
+  },
+  buttons: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    gap: 12,
+    marginTop: 20,
+  },
+  button: {
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    backgroundColor: 'white',
+  },
+  buttonText: {
+    color: '#111',
+  },
+  submitButton: {
+    backgroundColor: '#42638E',
+    borderColor: '#42638E',
+  },
+  submitText: {
+    color: 'white',
+  },
 });
-export const white = '#ffffff';
-export const green = '#00ff00';
-export const blue = '#0000ff';
-export const yellow = '#fff59d';
-export const pink = '#f8bbd0';
-export const purple = '#d1c4e9';
-export const orange = '#ffcc80';

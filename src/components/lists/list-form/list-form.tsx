@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Text, TextInput, View } from 'react-native';
+import { Pressable, Text, TextInput, View } from 'react-native';
 import { styles } from './styles';
 import { Picker } from '@react-native-picker/picker';
 
@@ -38,8 +38,8 @@ export function ListForm({
 
   // Describes what component displays
   return (
-    <View style={[styles.preview, { backgroundColor: color }]}>
-      <Text>List name</Text>
+    <View style={styles.container}>
+      <Text style={styles.label}>List name</Text>
       <TextInput
         value={name}
         onChangeText={(text) => {
@@ -50,6 +50,7 @@ export function ListForm({
           }
         }}
         placeholder="Enter a list name"
+        placeholderTextColor="#666"
         accessibilityLabel="List name"
         style={[styles.input, nameError !== '' && styles.inputError]}
       />
@@ -58,18 +59,40 @@ export function ListForm({
           {nameError}
         </Text>
       )}
-      <Text>List Color</Text>
-      <Picker selectedValue={color} onValueChange={setColor}>
-        <Picker.Item label="White" value="white" />
-        <Picker.Item label="Green" value="green" />
-        <Picker.Item label="Blue" value="blue" />
-        <Picker.Item label="Yellow" value="yellow" />
-        <Picker.Item label="Pink" value="pink" />
-        <Picker.Item label="Purple" value="purple" />
-        <Picker.Item label="Orange" value="orange" />
-      </Picker>
-      <Button title="Save" onPress={handleSave} />
-      <Button title="Cancel" onPress={onCancel} />
+      <Text style={styles.label}>List Color</Text>
+      <View style={styles.pickerContainer}>
+        <Picker
+          selectedValue={color}
+          onValueChange={setColor}
+          accessibilityLabel="List color"
+          style={styles.picker}
+        >
+          <Picker.Item label="White" value="white" />
+          <Picker.Item label="Green" value="green" />
+          <Picker.Item label="Blue" value="blue" />
+          <Picker.Item label="Yellow" value="yellow" />
+          <Picker.Item label="Pink" value="pink" />
+          <Picker.Item label="Purple" value="purple" />
+          <Picker.Item label="Orange" value="orange" />
+        </Picker>
+      </View>
+      <View style={[styles.colorPreview, { backgroundColor: color }]} />
+      <View style={styles.buttons}>
+        <Pressable
+          accessibilityRole="button"
+          style={styles.button}
+          onPress={onCancel}
+        >
+          <Text style={styles.buttonText}>Cancel</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          style={[styles.button, styles.submitButton]}
+          onPress={handleSave}
+        >
+          <Text style={styles.submitText}>Save</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }

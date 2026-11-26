@@ -1,15 +1,15 @@
-import { DeleteButton } from '@/components/common/delete-button/delete-button';
-import { EmptyMessage } from '@/components/common/empty-message/empty-message';
+import { useToodlerStore } from '@/stores/use-toodler-store';
+import { Stack, useLocalSearchParams } from 'expo-router';
+import { Button, FlatList, Text, View } from 'react-native';
+import styles from './style';
+import { useState } from 'react';
+import { ListForm } from '@/components/lists/list-form/list-form';
+import type { List } from '@/types/list';
 import { FormModal } from '@/components/common/form-modal/form-modal';
 import { HeaderButton } from '@/components/common/header-button/header-button';
-import { ListForm } from '@/components/lists/list-form/list-form';
+import { DeleteButton } from '@/components/common/delete-button/delete-button';
+import { EmptyMessage } from '@/components/common/empty-message/empty-message';
 import { ListItem } from '@/components/lists/list-item/list-item';
-import { useToodlerStore } from '@/stores/use-toodler-store';
-import type { List } from '@/types/list';
-import { Stack, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
-import { Button, ScrollView, Text } from 'react-native';
-import styles from './style';
 
 export function Board() {
   const { id } = useLocalSearchParams<{ id: string }>(); // gets id from URL
@@ -38,7 +38,7 @@ export function Board() {
   // we use ScrollView to scroll through lists, whoosh
   // map makes the lists in the data into little boxes on the screen
   return (
-    <ScrollView style={styles.container}>
+    <View style={styles.container}>
       <Stack.Screen
         options={{
           title: board.name,
@@ -54,20 +54,23 @@ export function Board() {
           ),
         }}
       />
-      {lists.length === 0 && (
-        <EmptyMessage message="No lists yet. Create your first list!" />
-      )}
-      {lists.map((list) => (
-        <ListItem
-          key={list.id}
-          list={list}
-          onEdit={() => {
-            setEditingList(list);
-            setIsFormOpen(true);
-          }}
-          onDelete={() => setListToDelete(list)}
-        />
-      ))}
+      <FlatList
+        data={lists}
+        keyExtractor={(list) => String(list.id)}
+        renderItem={({ item: list }) => (
+          <ListItem
+            list={list}
+            onEdit={() => {
+              setEditingList(list);
+              setIsFormOpen(true);
+            }}
+            onDelete={() => setListToDelete(list)}
+          />
+        )}
+        ListEmptyComponent={
+          <EmptyMessage message="No lists yet. Create your first list!" />
+        }
+      />
       <FormModal visible={isFormOpen} onClose={() => setIsFormOpen(false)}>
         {isFormOpen && (
           <ListForm
@@ -103,6 +106,6 @@ export function Board() {
         />
         <Button title="Cancel" onPress={() => setListToDelete(null)} />
       </FormModal>
-    </ScrollView>
+    </View>
   );
 }
