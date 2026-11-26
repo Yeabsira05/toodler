@@ -70,4 +70,8 @@ export const styles = StyleSheet.create({
   submitText: {
     color: 'white',
   },
+  pickerItem: {
+    color: '#111',
+    fontSize: 18,
+  },
 });
