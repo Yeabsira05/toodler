@@ -15,7 +15,7 @@ type ListFormProps = {
 };
 
 export function ListForm({
-  initialValues = { name: '', color: 'white' },
+  initialValues = { name: '', color: '#ffffff' },
   onSave,
   onCancel,
 }: ListFormProps) {
@@ -68,13 +68,13 @@ export function ListForm({
           style={styles.picker}
           itemStyle={styles.pickerItem}
         >
-          <Picker.Item label="White" value="white" />
-          <Picker.Item label="Green" value="green" />
-          <Picker.Item label="Blue" value="blue" />
-          <Picker.Item label="Yellow" value="yellow" />
-          <Picker.Item label="Pink" value="pink" />
-          <Picker.Item label="Purple" value="purple" />
-          <Picker.Item label="Orange" value="orange" />
+          <Picker.Item label="White" value="#ffffff" />
+          <Picker.Item label="Green" value="#00ff00" />
+          <Picker.Item label="Blue" value="#0000ff" />
+          <Picker.Item label="Yellow" value="#fff596" />
+          <Picker.Item label="Pink" value="#f8bbd0" />
+          <Picker.Item label="Purple" value="#d1c4e9" />
+          <Picker.Item label="Orange" value="#ffcc80" />
         </Picker>
       </View>
       <View style={[styles.colorPreview, { backgroundColor: color }]} />
