@@ -66,6 +66,7 @@ export function ListForm({
           onValueChange={setColor}
           accessibilityLabel="List color"
           style={styles.picker}
+          itemStyle={styles.pickerItem}
         >
           <Picker.Item label="White" value="white" />
           <Picker.Item label="Green" value="green" />
