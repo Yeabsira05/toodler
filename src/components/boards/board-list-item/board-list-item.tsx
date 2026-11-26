@@ -1,5 +1,4 @@
-import { DeleteButton } from '@/components/common/delete-button/delete-button';
-import { EditButton } from '@/components/common/edit-button/edit-button';
+import { ActionButton } from '@/components/common/action-button/action-button';
 import { Board } from '@/types/board';
 import { Image, Pressable, Text } from 'react-native';
 import styles from './styles';
@@ -22,8 +21,8 @@ export function BoardListItem({
       <Image source={{ uri: board.thumbnailPhoto }} style={styles.image} />
       {/* TODO setup nice styling, wrap text for long names etc for boardname*/}
       <Text>{board.name}</Text>
-      <EditButton onPress={() => onEdit(board.id)} />
-      <DeleteButton onPress={() => onDelete(board.id)} />
+      <ActionButton variant="edit" onPress={() => onEdit(board.id)} />
+      <ActionButton variant="delete" onPress={() => onDelete(board.id)} />
     </Pressable>
   );
 }

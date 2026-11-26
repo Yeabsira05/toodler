@@ -1,9 +1,8 @@
-import { Text, View } from 'react-native';
-import type { List } from '@/types/list';
-import { EditButton } from '@/components/common/edit-button/edit-button';
-import { DeleteButton } from '@/components/common/delete-button/delete-button';
-import styles from './styles';
+import { ActionButton } from '@/components/common/action-button/action-button';
 import { getTextColor } from '@/styles/colors';
+import type { List } from '@/types/list';
+import { Text, View } from 'react-native';
+import styles from './styles';
 
 type ListItemProps = {
   list: List;
@@ -19,10 +18,10 @@ export function ListItem({ list, onEdit, onDelete }: ListItemProps) {
       </Text>
       <View style={styles.actions}>
         <View style={styles.action}>
-          <EditButton onPress={onEdit} />
+          <ActionButton variant="edit" onPress={onEdit} />
         </View>
         <View style={styles.action}>
-          <DeleteButton onPress={onDelete} />
+          <ActionButton variant="delete" onPress={onDelete} />
         </View>
       </View>
     </View>

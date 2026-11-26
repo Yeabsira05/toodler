@@ -29,4 +29,9 @@ export default StyleSheet.create({
     color: 'white',
     fontWeight: 'bold',
   },
+  compact: {
+    paddingHorizontal: 10,
+    minHeight: 38,
+    fontSize: 13,
+  },
 });

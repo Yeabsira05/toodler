@@ -1,10 +1,12 @@
 import { Pressable, Text } from 'react-native';
 import styles from './action-button.styles';
 
+// Controls backgroundcolor and default label
 type ActionButtonVariant = 'create' | 'edit' | 'delete' | 'default';
 
 interface ActionButtonProps {
   onPress: () => void;
+  compact?: boolean;
   variant?: ActionButtonVariant;
   label?: string;
 }
@@ -18,6 +20,7 @@ const defaultLabels: Record<ActionButtonVariant, string> = {
 export function ActionButton({
   onPress,
   variant = 'default',
+  compact = false, // headerbuttons, can be changed to size later similar to variant
   label,
 }: ActionButtonProps) {
   return (
@@ -28,6 +31,7 @@ export function ActionButton({
         styles.base,
         styles[variant],
         pressed && styles.pressed,
+        compact && styles.compact,
       ]}
     >
       <Text style={styles.text}>{label ?? defaultLabels[variant]}</Text>
