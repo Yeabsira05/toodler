@@ -9,7 +9,7 @@ import { getTextColor } from '@/styles/colors';
 import type { Task } from '@/types/task';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { FlatList, Text } from 'react-native';
+import { FlatList, Text, View } from 'react-native';
 import styles from './list.styles';
 
 // One list, showing all of its tasks. Opened by tapping a list on a board.
@@ -29,9 +29,17 @@ export function ListScreen() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [taskToDelete, setTaskToDelete] = useState<Task | null>(null);
+  const [taskFilter, setTaskFilter] = useState<
+    'all' | 'unfinished' | 'finished'
+  >('all');
   const addTask = useToodlerStore((state) => state.addTask);
   const updateTask = useToodlerStore((state) => state.updateTask);
   const deleteTask = useToodlerStore((state) => state.deleteTask);
+  const filteredTasks = tasks.filter((task) => {
+    if (taskFilter === 'finished') return task.isFinished;
+    if (taskFilter === 'unfinished') return !task.isFinished;
+    return true;
+  });
 
   if (!list) {
     // id not valid, or the list was deleted
@@ -63,7 +71,7 @@ export function ListScreen() {
       <FlatList
         style={[styles.container, { backgroundColor: list.color }]}
         contentContainerStyle={styles.content}
-        data={tasks}
+        data={filteredTasks}
         keyExtractor={(task) => String(task.id)}
         renderItem={({ item: task }) => (
           <TaskItem
@@ -77,7 +85,34 @@ export function ListScreen() {
           />
         )}
         ListEmptyComponent={
-          <EmptyMessage message="No tasks in this list yet!" />
+          <EmptyMessage
+            message={
+              tasks.length === 0
+                ? 'No tasks in this list yet!'
+                : `No ${taskFilter} tasks in this list.`
+            }
+          />
+        }
+        ListHeaderComponent={
+          <View style={styles.filters}>
+            <ActionButton
+              compact
+              label={taskFilter === 'all' ? '✓ All' : 'All'}
+              onPress={() => setTaskFilter('all')}
+            />
+            <ActionButton
+              compact
+              label={
+                taskFilter === 'unfinished' ? '✓ Unfinished' : 'Unfinished'
+              }
+              onPress={() => setTaskFilter('unfinished')}
+            />
+            <ActionButton
+              compact
+              label={taskFilter === 'finished' ? '✓ Finished' : 'Finished'}
+              onPress={() => setTaskFilter('finished')}
+            />
+          </View>
         }
       />
 
