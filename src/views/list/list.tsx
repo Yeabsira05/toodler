@@ -7,7 +7,7 @@ import { TaskItem } from '@/components/tasks/task-item/task-item';
 import { useToodlerStore } from '@/stores/use-toodler-store';
 import { getTextColor } from '@/styles/colors';
 import type { Task } from '@/types/task';
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Text } from 'react-native';
 import styles from './list.styles';
@@ -67,6 +67,9 @@ export function ListScreen() {
         keyExtractor={(task) => String(task.id)}
         renderItem={({ item: task }) => (
           <TaskItem
+            onPress={() =>
+              router.push({ pathname: '/tasks/[id]', params: { id: task.id } })
+            }
             task={task}
             textColor={textColor}
             onEdit={() => {

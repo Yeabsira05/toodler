@@ -9,9 +9,16 @@ type ListItemProps = {
   onPress: () => void; // tapping the list box opens the list
   onEdit: () => void;
   onDelete: () => void;
+  onMove: () => void;
 };
 
-export function ListItem({ list, onPress, onEdit, onDelete }: ListItemProps) {
+export function ListItem({
+  list,
+  onPress,
+  onEdit,
+  onDelete,
+  onMove,
+}: ListItemProps) {
   return (
     <Pressable
       onPress={onPress}
@@ -23,6 +30,9 @@ export function ListItem({ list, onPress, onEdit, onDelete }: ListItemProps) {
       <View style={styles.actions}>
         <View style={styles.action}>
           <ActionButton variant="edit" onPress={onEdit} />
+        </View>
+        <View style={styles.action}>
+          <ActionButton variant="edit" label="Move" onPress={onMove} />
         </View>
         <View style={styles.action}>
           <ActionButton variant="delete" onPress={onDelete} />
