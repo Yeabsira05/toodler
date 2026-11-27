@@ -6,7 +6,7 @@ import { ListForm } from '@/components/lists/list-form/list-form';
 import { ListItem } from '@/components/lists/list-item/list-item';
 import { useToodlerStore } from '@/stores/use-toodler-store';
 import type { List } from '@/types/list';
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Text, View } from 'react-native';
 import styles from './board.styles';
@@ -14,6 +14,7 @@ import styles from './board.styles';
 export function Board() {
   const { id } = useLocalSearchParams<{ id: string }>(); // gets id from URL
   const boardId = Number(id); // '1' as text -> 1 as nr
+  const router = useRouter(); // lets us go to another screen, like a list
 
   const boards = useToodlerStore((state) => state.boards);
   const allLists = useToodlerStore((state) => state.lists);
@@ -35,8 +36,8 @@ export function Board() {
     return <Text>Board not found</Text>;
   }
 
-  // we use ScrollView to scroll through lists, whoosh
-  // map makes the lists in the data into little boxes on the screen
+  // FlatList scrolls through the lists and draws each one with renderItem,
+  // whoosh. The pop-ups (the modals) sit outside it, they aren't part of the list
   return (
     <View style={styles.container}>
       <Stack.Screen
@@ -61,6 +62,10 @@ export function Board() {
         renderItem={({ item: list }) => (
           <ListItem
             list={list}
+            onPress={() =>
+              // open this list's tasks, at /lists/<id>
+              router.push({ pathname: '/lists/[id]', params: { id: list.id } })
+            }
             onEdit={() => {
               setEditingList(list);
               setIsFormOpen(true);
