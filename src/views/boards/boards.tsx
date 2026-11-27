@@ -1,13 +1,13 @@
 import { BoardForm } from '@/components/boards/board-form/board-form';
 import { BoardList } from '@/components/boards/board-list/board-list';
-import { DeleteButton } from '@/components/common/delete-button/delete-button';
-import { FormModal } from '@/components/common/form-modal/form-modal';
-import { HeaderButton } from '@/components/common/header-button/header-button';
+import { ActionButton } from '@/components/common/action-button/action-button';
+import { BaseModal } from '@/components/common/base-modal/base-modal';
+import { ConfirmModal } from '@/components/common/confirm-modal/confirm-modal';
 import { useToodlerStore } from '@/stores/use-toodler-store';
 import { Board } from '@/types/board';
 import { Stack, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Button, Text, View } from 'react-native';
+import { View } from 'react-native';
 import styles from './styles';
 
 // List of all boards
@@ -51,9 +51,10 @@ export function Boards() {
       <Stack.Screen
         options={{
           headerRight: () => (
-            <HeaderButton
-              label="Create"
+            <ActionButton
+              label="Create Board"
               variant="create"
+              compact={true}
               onPress={() => {
                 setIsFormOpen(true);
                 setEditingBoard(null);
@@ -62,7 +63,7 @@ export function Boards() {
           ),
         }}
       />
-      <FormModal visible={isFormOpen} onClose={() => closeForm()}>
+      <BaseModal visible={isFormOpen} onClose={() => closeForm()}>
         {isFormOpen && (
           <BoardForm
             initialValues={editingBoard ?? undefined}
@@ -75,22 +76,19 @@ export function Boards() {
             onCancel={closeForm}
           />
         )}
-      </FormModal>
-      <FormModal
+      </BaseModal>
+      <ConfirmModal
+        title="Delete Board?"
+        message={`Are you sure you want to delete the board ${boardToDelete?.name} and all its lists and tasks?`}
         visible={boardToDelete !== null}
-        onClose={() => setBoardToDelete(null)}
-      >
-        <Text>{`Are you sure you want to delete the board ${boardToDelete?.name} and all its lists and tasks?`}</Text>
-        <DeleteButton
-          onPress={() => {
-            if (boardToDelete !== null) {
-              deleteBoard(boardToDelete.id);
-              setBoardToDelete(null);
-            }
-          }}
-        />
-        <Button onPress={() => setBoardToDelete(null)} title="Cancel" />
-      </FormModal>
+        onCancel={() => setBoardToDelete(null)}
+        onConfirm={() => {
+          if (boardToDelete !== null) {
+            deleteBoard(boardToDelete.id);
+            setBoardToDelete(null);
+          }
+        }}
+      />
 
       <BoardList
         boards={boards}
