@@ -1,4 +1,4 @@
-import { createGreen, deleteRed, editBlue } from '@/styles/colors';
+import { createGreen, deleteRed, editBlue, neutralGray } from '@/styles/colors';
 import { StyleSheet } from 'react-native';
 
 export default StyleSheet.create({
@@ -19,8 +19,11 @@ export default StyleSheet.create({
   delete: {
     backgroundColor: deleteRed,
   },
+  // Outlined, neutral look: for Cancel / secondary actions
   default: {
-    backgroundColor: editBlue,
+    backgroundColor: 'white',
+    borderWidth: 1,
+    borderColor: neutralGray,
   },
   pressed: {
     opacity: 0.7,
@@ -28,6 +31,10 @@ export default StyleSheet.create({
   text: {
     color: 'white',
     fontWeight: 'bold',
+  },
+  // Text color for the outlined default variant (others use white text)
+  defaultText: {
+    color: neutralGray,
   },
   compact: {
     paddingHorizontal: 10,
