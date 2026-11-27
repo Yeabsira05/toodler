@@ -1,19 +1,20 @@
-import { useToodlerStore } from '@/stores/use-toodler-store';
-import { Stack, useLocalSearchParams } from 'expo-router';
-import { Button, FlatList, Text, View } from 'react-native';
-import styles from './style';
-import { useState } from 'react';
-import { ListForm } from '@/components/lists/list-form/list-form';
-import type { List } from '@/types/list';
-import { FormModal } from '@/components/common/form-modal/form-modal';
-import { HeaderButton } from '@/components/common/header-button/header-button';
 import { DeleteButton } from '@/components/common/delete-button/delete-button';
 import { EmptyMessage } from '@/components/common/empty-message/empty-message';
+import { FormModal } from '@/components/common/form-modal/form-modal';
+import { HeaderButton } from '@/components/common/header-button/header-button';
+import { ListForm } from '@/components/lists/list-form/list-form';
 import { ListItem } from '@/components/lists/list-item/list-item';
+import { useToodlerStore } from '@/stores/use-toodler-store';
+import type { List } from '@/types/list';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
+import { Button, FlatList, Text, View } from 'react-native';
+import styles from './style';
 
 export function Board() {
   const { id } = useLocalSearchParams<{ id: string }>(); // gets id from URL
   const boardId = Number(id); // '1' as text -> 1 as nr
+  const router = useRouter(); // lets us go to another screen, like a list
 
   const boards = useToodlerStore((state) => state.boards);
   const allLists = useToodlerStore((state) => state.lists);
@@ -35,8 +36,8 @@ export function Board() {
     return <Text>Board not found</Text>;
   }
 
-  // we use ScrollView to scroll through lists, whoosh
-  // map makes the lists in the data into little boxes on the screen
+  // FlatList scrolls through the lists and draws each one with renderItem,
+  // whoosh. The pop-ups (FormModal) sit outside it, they aren't part of the list
   return (
     <View style={styles.container}>
       <Stack.Screen
@@ -60,6 +61,10 @@ export function Board() {
         renderItem={({ item: list }) => (
           <ListItem
             list={list}
+            onPress={() =>
+              // open this list's tasks, at /lists/<id>
+              router.push({ pathname: '/lists/[id]', params: { id: list.id } })
+            }
             onEdit={() => {
               setEditingList(list);
               setIsFormOpen(true);
