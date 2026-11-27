@@ -13,6 +13,8 @@ export default StyleSheet.create({
     borderColor: '#ccc',
     borderRadius: 6,
     padding: 10,
+    color: '#111',
+    backgroundColor: '#fff',
   },
   multiline: {
     minHeight: 80,
