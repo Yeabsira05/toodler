@@ -1,3 +1,6 @@
+import { ActionButton } from '@/components/common/action-button/action-button';
+import { BaseModal } from '@/components/common/base-modal/base-modal';
+import { ConfirmModal } from '@/components/common/confirm-modal/confirm-modal';
 import { EmptyMessage } from '@/components/common/empty-message/empty-message';
 import { ListForm } from '@/components/lists/list-form/list-form';
 import { ListItem } from '@/components/lists/list-item/list-item';
@@ -34,7 +37,7 @@ export function Board() {
   }
 
   // FlatList scrolls through the lists and draws each one with renderItem,
-  // whoosh. The pop-ups (FormModal) sit outside it, they aren't part of the list
+  // whoosh. The pop-ups (the modals) sit outside it, they aren't part of the list
   return (
     <View style={styles.container}>
       <Stack.Screen
