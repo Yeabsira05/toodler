@@ -1,18 +1,21 @@
-import { ActionButton } from '@/components/common/action-button/action-button';
 import { getTextColor } from '@/styles/colors';
 import type { List } from '@/types/list';
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import styles from './styles';
 
 type ListItemProps = {
   list: List;
+  onPress: () => void; // tapping the list box opens the list
   onEdit: () => void;
   onDelete: () => void;
 };
 
-export function ListItem({ list, onEdit, onDelete }: ListItemProps) {
+export function ListItem({ list, onPress, onEdit, onDelete }: ListItemProps) {
   return (
-    <View style={[styles.container, { backgroundColor: list.color }]}>
+    <Pressable
+      onPress={onPress}
+      style={[styles.container, { backgroundColor: list.color }]}
+    >
       <Text style={[styles.name, { color: getTextColor(list.color) }]}>
         {list.name}
       </Text>
@@ -24,6 +27,6 @@ export function ListItem({ list, onEdit, onDelete }: ListItemProps) {
           <ActionButton variant="delete" onPress={onDelete} />
         </View>
       </View>
-    </View>
+    </Pressable>
   );
 }
