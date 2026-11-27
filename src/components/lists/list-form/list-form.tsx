@@ -1,7 +1,7 @@
+import { Picker } from '@react-native-picker/picker';
 import { useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
-import { styles } from './styles';
-import { Picker } from '@react-native-picker/picker';
+import styles from './list-form.styles';
 
 type ListFormValues = {
   name: string;

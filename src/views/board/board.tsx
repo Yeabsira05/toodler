@@ -9,7 +9,7 @@ import type { List } from '@/types/list';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Text, View } from 'react-native';
-import styles from './style';
+import styles from './board.styles';
 
 export function Board() {
   const { id } = useLocalSearchParams<{ id: string }>(); // gets id from URL
