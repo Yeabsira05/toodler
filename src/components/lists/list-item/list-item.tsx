@@ -3,6 +3,7 @@ import { getTextColor } from '@/styles/colors';
 import type { List } from '@/types/list';
 import { Pressable, Text, View } from 'react-native';
 import styles from './list-item.styles';
+import { useToodlerStore } from '@/stores/use-toodler-store';
 
 type ListItemProps = {
   list: List;
@@ -12,6 +13,12 @@ type ListItemProps = {
 };
 
 export function ListItem({ list, onPress, onEdit, onDelete }: ListItemProps) {
+  const allTasks = useToodlerStore((state) => state.tasks);
+  // Find the tasks belonging to this list
+  const tasks = allTasks.filter((task) => task.listId === list.id);
+  // and then we count how many are finsihed
+  const finishedCount = tasks.filter((task) => task.isFinished).length;
+
   return (
     <Pressable
       onPress={onPress}
@@ -19,6 +26,9 @@ export function ListItem({ list, onPress, onEdit, onDelete }: ListItemProps) {
     >
       <Text style={[styles.name, { color: getTextColor(list.color) }]}>
         {list.name}
+      </Text>
+      <Text style={{ color: getTextColor(list.color) }}>
+        {tasks.length} tasks · {finishedCount} finished
       </Text>
       <View style={styles.actions}>
         <View style={styles.action}>
