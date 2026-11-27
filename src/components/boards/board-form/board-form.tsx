@@ -1,7 +1,7 @@
 import { Board } from '@/types/board';
 import { useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
-import styles from './styles';
+import styles from './board-form.styles';
 
 // A board as the form sees it: everything except the id (the store assigns that)
 type BoardInput = Omit<Board, 'id'>;

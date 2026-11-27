@@ -2,7 +2,7 @@ import { EmptyMessage } from '@/components/common/empty-message/empty-message';
 import { Board } from '@/types/board';
 import { FlatList } from 'react-native';
 import { BoardListItem } from '../board-list-item/board-list-item';
-import styles from './styles';
+import styles from './board-list.styles';
 
 interface BoardListProps {
   boards: Board[];

@@ -1,7 +1,7 @@
 import { ActionButton } from '@/components/common/action-button/action-button';
 import { Board } from '@/types/board';
 import { Image, Pressable, Text } from 'react-native';
-import styles from './styles';
+import styles from './board-list-item.styles';
 
 interface BoardListItemProps {
   board: Board;

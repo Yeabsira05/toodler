@@ -8,7 +8,7 @@ import { Board } from '@/types/board';
 import { Stack, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
-import styles from './styles';
+import styles from './boards.styles';
 
 // List of all boards
 

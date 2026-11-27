@@ -2,7 +2,7 @@ import { ActionButton } from '@/components/common/action-button/action-button';
 import { getTextColor } from '@/styles/colors';
 import type { List } from '@/types/list';
 import { Pressable, Text, View } from 'react-native';
-import styles from './styles';
+import styles from './list-item.styles';
 
 type ListItemProps = {
   list: List;
