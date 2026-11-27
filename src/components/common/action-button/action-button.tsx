@@ -34,7 +34,7 @@ export function ActionButton({
         compact && styles.compact,
       ]}
     >
-      <Text style={styles.text}>{label ?? defaultLabels[variant]}</Text>
+      <Text style={[styles.text, variant === 'default' && styles.defaultText]}>{label ?? defaultLabels[variant]}</Text>
     </Pressable>
   );
 }

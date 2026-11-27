@@ -5,6 +5,7 @@ export const periwinkle = '#CAE5FF';
 export const createGreen = '#5CE65C';
 export const deleteRed = '#FF2C2C';
 export const editBlue = '#1591EA';
+export const neutralGray = '#6B7280';
 
 // The list form saves colour names like 'blue' instead of hex codes,
 // so this turns those names into the hex code that actually shows on screen
