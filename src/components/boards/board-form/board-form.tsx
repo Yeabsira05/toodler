@@ -79,6 +79,7 @@ export function BoardForm({
         value={values.name}
         onChangeText={(text) => handleChange('name', text)}
         placeholder="e.g. Trip to Iceland"
+        placeholderTextColor="#777"
       />
       {errors.name && <Text style={styles.error}>{errors.name}</Text>}
 
@@ -88,6 +89,7 @@ export function BoardForm({
         value={values.description}
         onChangeText={(text) => handleChange('description', text)}
         placeholder="What is this board for?"
+        placeholderTextColor="#777"
         multiline
       />
 
@@ -99,6 +101,7 @@ export function BoardForm({
         placeholder="https://..."
         autoCapitalize="none"
         autoCorrect={false}
+        placeholderTextColor="#777"
         keyboardType="url"
       />
       {errors.thumbnailPhoto && (
