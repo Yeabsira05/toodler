@@ -1,56 +1,79 @@
-# Welcome to your Expo app 👋
+# Toodler
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A small Kanban app made with React Native and Expo for the Umbrella agency (assignment I).
+You have **boards**, each board has **lists**, and each list has **tasks**.
 
-## Get started
+Group members: Yeabsira Tesfaye, Kormákur Örn Magnússon, Sara Elísabet Jónsdóttir
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## How to run
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Scan the QR code with Expo Go. If your phone can't reach your computer (e.g. school Wi-Fi), use `npx expo start --tunnel`.
 
-### Other setup steps
+## Data
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+There is no database or web service. `src/data/data.json` is loaded into a Zustand store when the app starts,
+and everything after that happens in memory. Deleted things stay deleted while the app is running,
+and come back when the app is fully restarted.
 
-## Learn more
+## Folder structure
 
-To learn more about developing your project with Expo, look at the following resources:
+```
+src/
+├── app/          routes (Expo Router), each file just renders a view
+├── views/        one screen per route (Boards, Board, List, Task)
+├── components/   components, one folder per component
+│   ├── boards/
+│   ├── lists/
+│   ├── tasks/
+│   └── common/   reusable stuff (ActionButton, BaseModal, ConfirmModal, PickerModal, EmptyMessage)
+├── stores/       Zustand store with all data and the functions that change it
+├── types/        one TypeScript type per model (Board, List, Task)
+├── styles/       shared colors
+└── data/         data.json, the starting data
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Coding rules we followed
 
-## Join the community
+- File and folder names are kebab-case (`board-list-item.tsx`), components are PascalCase (`BoardListItem`).
+- Each component has its own folder with `<name>.tsx`, and `<name>.styles.ts` when it has styles.
+- Components and views use named exports (`export function ...`). Styles files use a default export,
+  and route files use a default export because Expo Router needs that.
+- Route files in `src/app` are kept small, they only render a view from `src/views`.
+- Each model has its own type in `src/types`, and we don't use `any`.
+- All data lives in one Zustand store (`src/stores/use-toodler-store.ts`). The store creates new ids,
+  and deleting a board/list also deletes everything inside it.
+- We update state without mutating it (spread, `map`, `filter`).
+- Things that showed up in more than one place were moved into `components/common`
+  (buttons, modals, the empty message).
+- Imports use the `@/` alias (a couple of imports between sibling folders are still relative).
+- Formatting with Prettier (`.prettierrc`), and the code should pass `npx expo lint`.
+- Most work was done on feature branches and merged through pull requests reviewed by another group member.
 
-Join our community of developers creating universal apps.
+## Extras
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Each list shows how many tasks it has and how many are finished
+- Tasks in a list can be filtered by finished / unfinished
+- A list (with its tasks) can be moved to another board
+
+## Component graphs
+
+### Boards view
+
+![Boards view component graph](docs/component-diagrams/boards-view.png)
+
+### Board view
+
+![Board view component graph](docs/component-diagrams/board-view.png)
+
+### List view
+
+![List view component graph](docs/component-diagrams/list-view.png)
+
+### Task view
+
+![Task view component graph](docs/component-diagrams/task-view.png)
