@@ -68,22 +68,6 @@ export function ListScreen() {
           ),
         }}
       />
-      <Stack.Screen
-        options={{
-          title: list.name,
-          headerRight: () => (
-            <ActionButton
-              variant="create"
-              label="Create task"
-              compact
-              onPress={() => {
-                setEditingTask(null);
-                setIsFormOpen(true);
-              }}
-            />
-          ),
-        }}
-      />
       <FlatList
         style={[styles.container, { backgroundColor: list.color }]}
         contentContainerStyle={styles.content}
