@@ -3,7 +3,8 @@ import { PickerModal } from '@/components/common/picker-modal/picker-modal';
 import { useToodlerStore } from '@/stores/use-toodler-store';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+import styles from './task.styles';
 
 export function TaskView() {
   const { id } = useLocalSearchParams<{ id: string }>(); // gets id from URL
@@ -33,7 +34,28 @@ export function TaskView() {
     <View>
       <Stack.Screen
         options={{
-          title: (task.isFinished ? '✅' : '⬜') + ' ' + task.name,
+          title: task.name, // plain text, used t.d. for the back button on the next screen
+          // headerTitle swaps the plain title for our own component, tap checkbox + name
+          headerTitle: () => (
+            <Pressable
+              style={styles.headerTitle}
+              onPress={() =>
+                // same task, but isFinished flipped, same as on the list screen
+                updateTask({ ...task, isFinished: !task.isFinished })
+              }
+              hitSlop={8}
+              accessibilityRole="checkbox"
+              accessibilityState={{ checked: task.isFinished }}
+              accessibilityLabel={`Mark ${task.name} as ${task.isFinished ? 'not finished' : 'finished'}`}
+            >
+              <Text style={styles.headerCheckbox}>
+                {task.isFinished ? '✅' : '⬜'}
+              </Text>
+              <Text style={styles.headerName} numberOfLines={1}>
+                {task.name}
+              </Text>
+            </Pressable>
+          ),
           headerRight: () => (
             <ActionButton
               label="Move task"
