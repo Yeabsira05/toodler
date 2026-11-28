@@ -1,18 +1,25 @@
 import { ActionButton } from '@/components/common/action-button/action-button';
+import { useToodlerStore } from '@/stores/use-toodler-store';
 import { getTextColor } from '@/styles/colors';
 import type { List } from '@/types/list';
 import { Pressable, Text, View } from 'react-native';
 import styles from './list-item.styles';
-import { useToodlerStore } from '@/stores/use-toodler-store';
 
 type ListItemProps = {
   list: List;
   onPress: () => void; // tapping the list box opens the list
   onEdit: () => void;
   onDelete: () => void;
+  onMove: () => void;
 };
 
-export function ListItem({ list, onPress, onEdit, onDelete }: ListItemProps) {
+export function ListItem({
+  list,
+  onPress,
+  onEdit,
+  onDelete,
+  onMove,
+}: ListItemProps) {
   const allTasks = useToodlerStore((state) => state.tasks);
   // Find the tasks belonging to this list
   const tasks = allTasks.filter((task) => task.listId === list.id);
@@ -33,6 +40,9 @@ export function ListItem({ list, onPress, onEdit, onDelete }: ListItemProps) {
       <View style={styles.actions}>
         <View style={styles.action}>
           <ActionButton variant="edit" onPress={onEdit} />
+        </View>
+        <View style={styles.action}>
+          <ActionButton variant="edit" label="Move" onPress={onMove} />
         </View>
         <View style={styles.action}>
           <ActionButton variant="delete" onPress={onDelete} />

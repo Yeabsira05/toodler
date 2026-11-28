@@ -2,6 +2,7 @@ import { ActionButton } from '@/components/common/action-button/action-button';
 import { BaseModal } from '@/components/common/base-modal/base-modal';
 import { ConfirmModal } from '@/components/common/confirm-modal/confirm-modal';
 import { EmptyMessage } from '@/components/common/empty-message/empty-message';
+import { PickerModal } from '@/components/common/picker-modal/picker-modal';
 import { ListForm } from '@/components/lists/list-form/list-form';
 import { ListItem } from '@/components/lists/list-item/list-item';
 import { useToodlerStore } from '@/stores/use-toodler-store';
@@ -27,6 +28,8 @@ export function Board() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingList, setEditingList] = useState<List | null>(null);
   const [listToDelete, setListToDelete] = useState<List | null>(null);
+  const [listToMove, setListToMove] = useState<List | null>(null);
+
   const addList = useToodlerStore((state) => state.addList);
   const updateList = useToodlerStore((state) => state.updateList);
   const deleteList = useToodlerStore((state) => state.deleteList);
@@ -66,6 +69,7 @@ export function Board() {
               // open this list's tasks, at /lists/<id>
               router.push({ pathname: '/lists/[id]', params: { id: list.id } })
             }
+            onMove={() => setListToMove(list)}
             onEdit={() => {
               setEditingList(list);
               setIsFormOpen(true);
@@ -105,6 +109,20 @@ export function Board() {
           }
         }}
       />
+      {listToMove && (
+        <PickerModal
+          visible={listToMove !== null}
+          title="Move list"
+          onCancel={() => setListToMove(null)}
+          onConfirm={(id: number) => {
+            updateList({ ...listToMove, boardId: id });
+            setListToMove(null);
+          }} // Move the list to another board
+          confirmLabel="Move list to selected board"
+          items={boards.map((b) => ({ id: b.id, label: b.name }))}
+          initialSelectedId={boardId}
+        />
+      )}
     </View>
   );
 }
