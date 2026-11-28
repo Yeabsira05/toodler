@@ -68,22 +68,6 @@ export function ListScreen() {
           ),
         }}
       />
-      <Stack.Screen
-        options={{
-          title: list.name,
-          headerRight: () => (
-            <ActionButton
-              variant="create"
-              label="Create task"
-              compact
-              onPress={() => {
-                setEditingTask(null);
-                setIsFormOpen(true);
-              }}
-            />
-          ),
-        }}
-      />
       <FlatList
         style={[styles.container, { backgroundColor: list.color }]}
         contentContainerStyle={styles.content}
@@ -96,15 +80,14 @@ export function ListScreen() {
             }
             task={task}
             textColor={textColor}
-            onToggle={() =>
-              // same task, but isFinished flipped: true -> false, false -> true
-              updateTask({ ...task, isFinished: !task.isFinished })
-            }
             onEdit={() => {
               setEditingTask(task);
               setIsFormOpen(true);
             }}
             onDelete={() => setTaskToDelete(task)}
+            onToggleFinished={() =>
+              updateTask({ ...task, isFinished: !task.isFinished })
+            }
           />
         )}
         ListEmptyComponent={
