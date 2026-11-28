@@ -4,6 +4,8 @@ import { useToodlerStore } from '@/stores/use-toodler-store';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
+import { TaskCheckbox } from '@/components/tasks/task-checkbox/task-checkbox';
+import styles from './task.styles';
 
 export function TaskView() {
   const { id } = useLocalSearchParams<{ id: string }>(); // gets id from URL
@@ -33,7 +35,20 @@ export function TaskView() {
     <View>
       <Stack.Screen
         options={{
-          title: (task.isFinished ? '✅' : '⬜') + ' ' + task.name,
+          headerTitle: () => (
+            <View style={styles.headerTitle}>
+              <TaskCheckbox
+                checked={task.isFinished}
+                taskName={task.name}
+                onToggle={() =>
+                  updateTask({ ...task, isFinished: !task.isFinished })
+                }
+              />
+              <Text numberOfLines={1} style={styles.headerText}>
+                {task.name}
+              </Text>
+            </View>
+          ),
           headerRight: () => (
             <ActionButton
               label="Move task"
