@@ -29,7 +29,6 @@ export function Board() {
   const [editingList, setEditingList] = useState<List | null>(null);
   const [listToDelete, setListToDelete] = useState<List | null>(null);
   const [listToMove, setListToMove] = useState<List | null>(null);
-  const [boardTarget, setBoardTarget] = useState(0);
 
   const addList = useToodlerStore((state) => state.addList);
   const updateList = useToodlerStore((state) => state.updateList);
@@ -114,12 +113,12 @@ export function Board() {
         <PickerModal
           visible={listToMove !== null}
           title="Move list"
-          onCancel={() => setListToMove(null)} // Probably set board id too
+          onCancel={() => setListToMove(null)}
           onConfirm={(id: number) => {
             updateList({ ...listToMove, boardId: id });
             setListToMove(null);
           }} // Move the list to another board
-          confirmLabel="Move list selected board"
+          confirmLabel="Move list to selected board"
           items={boards.map((b) => ({ id: b.id, label: b.name }))}
           initialSelectedId={boardId}
         />
