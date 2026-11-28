@@ -85,6 +85,9 @@ export function ListScreen() {
               setIsFormOpen(true);
             }}
             onDelete={() => setTaskToDelete(task)}
+            onToggleFinished={() =>
+              updateTask({ ...task, isFinished: !task.isFinished })
+            }
           />
         )}
         ListEmptyComponent={

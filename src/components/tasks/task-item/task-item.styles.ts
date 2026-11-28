@@ -16,6 +16,7 @@ export default StyleSheet.create({
   actions: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
+    flexWrap: 'wrap',
     gap: 12,
   },
 });
