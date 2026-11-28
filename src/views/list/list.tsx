@@ -96,6 +96,10 @@ export function ListScreen() {
             }
             task={task}
             textColor={textColor}
+            onToggle={() =>
+              // same task, but isFinished flipped: true -> false, false -> true
+              updateTask({ ...task, isFinished: !task.isFinished })
+            }
             onEdit={() => {
               setEditingTask(task);
               setIsFormOpen(true);

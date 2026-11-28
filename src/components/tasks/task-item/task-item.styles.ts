@@ -9,7 +9,16 @@ export default StyleSheet.create({
     marginBottom: 12,
     gap: 8,
   },
+  row: {
+    flexDirection: 'row', // checkbox and name side by side
+    alignItems: 'center',
+    gap: 8,
+  },
+  checkbox: {
+    fontSize: 20,
+  },
   task: {
+    flex: 1, // long names wrap instead of pushing off the screen
     fontSize: 16,
     paddingVertical: 4,
   },
