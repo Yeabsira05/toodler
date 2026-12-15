@@ -1,7 +1,6 @@
 # Toodler
 
-A small Kanban app made with React Native and Expo for the Umbrella agency (assignment I).
-You have **boards**, each board has **lists**, and each list has **tasks**.
+A Kanban-style mobile application built with React Native, Expo and TypeScript. Users can organize tasks across boards and lists, track completion, filter tasks and move lists between boards. Application state is managed using Zustand.
 
 Group members: Yeabsira Tesfaye, Kormákur Örn Magnússon, Sara Elísabet Jónsdóttir
 
